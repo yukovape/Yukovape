@@ -321,7 +321,7 @@
             <span class="text-lg mt-0.5">🏦</span>
             <div>
               <div class="text-[11px] font-bold text-white">Pourquoi la crypto ?</div>
-              <p class="text-[9px] text-smoke-400 mt-1 leading-relaxed">Les banques classent la vape comme "High Risk" — frais excessifs, comptes bloqués, taxes abusives. La crypto nous libère de ces intermédiaires.</p>
+              <p class="text-[9px] text-smoke-400 mt-1 leading-relaxed">Pas d'intermédiaire bancaire, donc pas de frais : on vous reverse directement l'économie réalisée.</p>
             </div>
           </div>
         </div>
@@ -341,7 +341,7 @@
             <span class="text-lg mt-0.5">⚡</span>
             <div>
               <div class="text-[11px] font-bold text-white">Simple, même pour les débutants</div>
-              <p class="text-[9px] text-smoke-400 mt-1 leading-relaxed">Payez en 5 minutes par carte bancaire via <strong class="text-white">Revolut</strong>, <strong class="text-white">Binance</strong> ou <strong class="text-white">Kraken</strong>. Pas besoin d'être expert.</p>
+              <p class="text-[9px] text-smoke-400 mt-1 leading-relaxed">Achetez votre crypto en 5 minutes par carte bancaire via <strong class="text-white">Revolut</strong>, <strong class="text-white">Binance</strong> ou <strong class="text-white">Kraken</strong>. Pas besoin d'être expert.</p>
             </div>
           </div>
         </div>
@@ -355,7 +355,7 @@
       <button onclick="closeCryptoWelcome()" class="ripple w-full py-4 rounded-2xl font-display font-bold text-[13px] tracking-wider uppercase press text-white" style="background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 0 30px rgba(168,85,247,.2)">
         J'ai compris, je profite des tarifs
       </button>
-      <p class="text-[8px] text-smoke-600 text-center mt-3">Le paiement classique (virement/carte) reste disponible.</p>
+      <p class="text-[8px] text-smoke-600 text-center mt-3">Le virement bancaire reste disponible.</p>
     </div>
   </div>
 
@@ -440,7 +440,7 @@
     <!-- [F2] HERO COMPACT -->
     <section class="px-5 pt-3 pb-1">
       <p class="text-[12px] font-semibold text-white/80 mb-1" id="welcome-text">👋 Bienvenue — Yuko Vape !</p>
-      <p class="text-[10px] text-smoke-400 leading-relaxed">Grossiste puffs premium · <a href="https://t.me/yukovape" target="_blank" class="text-cyan-brand underline-offset-2 font-semibold">Vérifiez les stocks sur Telegram</a></p>
+      <p class="text-[10px] text-smoke-400 leading-relaxed">Grossiste puffs premium · <a href="https://t.me/yukocontact" target="_blank" class="text-cyan-brand underline-offset-2 font-semibold">Vérifiez les stocks sur Telegram</a></p>
       <div class="flex items-center gap-3 mt-2">
         <span class="text-[9px] text-smoke-500 font-medium">🚚 Expédition 24-48h</span>
         <span class="text-smoke-600">·</span>
@@ -552,11 +552,6 @@
       </div>
       <p class="text-[9px] text-smoke-600 tracking-wider">Premium Distribution Europe</p>
       <div class="flex items-center justify-center gap-3 mt-2">
-        <a href="https://t.me/yukovape" target="_blank" class="text-[9px] text-smoke-500 hover:text-cyan-brand transition-colors flex items-center gap-1">
-          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.53 8.12l-1.8 8.49c-.13.6-.48.74-.98.46l-2.71-2-1.31 1.26c-.14.14-.27.27-.55.27l.19-2.77 5.03-4.54c.22-.19-.05-.3-.34-.12l-6.22 3.92-2.68-.84c-.58-.18-.6-.58.12-.86l10.49-4.04c.49-.18.91.12.76.77z"/></svg>
-          @YukoVape
-        </a>
-        <span class="text-smoke-600">·</span>
         <a href="https://t.me/yukocontact" target="_blank" class="text-[9px] text-smoke-500 hover:text-cyan-brand transition-colors">Contact</a>
       </div>
       <p class="text-[8px] text-smoke-600/50 mt-3">© 2026 Yuko Vape — Tous droits réservés</p>
@@ -606,27 +601,12 @@
           </div>
           <div class="light-line mb-5"></div>
 
-          <!-- CLIENT TYPE TABS -->
-          <div class="flex gap-2 mb-5">
-            <button onclick="setClientType('b2c')" id="ptab-b2c" class="tab-btn flex-1 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider border border-white/[.06] text-smoke-400 active">Particulier</button>
-            <button onclick="setClientType('b2b')" id="ptab-b2b" class="tab-btn flex-1 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider border border-white/[.06] text-smoke-400">Professionnel</button>
-          </div>
-
-          <!-- B2C FORM -->
+          <!-- FORMULAIRE CLIENT -->
           <div id="pform-b2c" class="space-y-3">
             <div><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Prénom & Nom</label><input id="pb2c-name" type="text" placeholder="Jean Dupont" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div>
             <div><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Adresse</label><input id="pb2c-address" type="text" placeholder="12 Rue de Paris" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div>
             <div class="flex gap-3"><div class="w-1/3"><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Code postal</label><input id="pb2c-zip" type="text" placeholder="75001" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div><div class="flex-1"><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Ville</label><input id="pb2c-city" type="text" placeholder="Paris" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div></div>
             <div><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Téléphone</label><input id="pb2c-phone" type="tel" placeholder="+33 6 12 34 56 78" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div>
-          </div>
-
-          <!-- B2B FORM -->
-          <div id="pform-b2b" class="space-y-3 hidden">
-            <div><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Nom de la boutique</label><input id="pb2b-shop" type="text" placeholder="Tabac du Centre" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div>
-            <div><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">SIRET <span class="text-smoke-600 normal-case">(Optionnel)</span></label><input id="pb2b-siret" type="text" placeholder="123 456 789 00012" class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div>
-            <div><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Adresse</label><input id="pb2b-address" type="text" placeholder="12 Rue de Paris" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div>
-            <div class="flex gap-3"><div class="w-1/3"><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Code postal</label><input id="pb2b-zip" type="text" placeholder="75001" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div><div class="flex-1"><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Ville</label><input id="pb2b-city" type="text" placeholder="Paris" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div></div>
-            <div><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Téléphone</label><input id="pb2b-phone" type="tel" placeholder="+33 6 12 34 56 78" data-required class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600"></div>
           </div>
 
           <div class="mt-4"><label class="block text-[9px] font-bold tracking-wider uppercase text-smoke-400 mb-1.5">Notes <span class="text-smoke-600 normal-case">(Optionnel)</span></label><textarea id="porder-notes" rows="2" placeholder="Instructions spéciales..." class="field w-full bg-white/[.02] border border-white/[.05] rounded-xl px-4 py-3 text-sm text-white placeholder-smoke-600 resize-none" style="outline:none"></textarea></div>
@@ -641,7 +621,7 @@
                     <svg class="w-4 h-4 text-smoke-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
                   </div>
                   <div class="flex-1">
-                    <div class="text-[12px] font-bold text-white">Virement / Carte</div>
+                    <div class="text-[12px] font-bold text-white">Virement</div>
                     <div class="text-[9px] text-smoke-500 mt-0.5">Paiement classique</div>
                   </div>
                   <div class="font-display text-[15px] font-bold text-white" id="ppay-classic-price">0,00 €</div>
@@ -671,7 +651,7 @@
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 En savoir plus
               </button>
-              <div id="ppay-method-label" class="text-[9px] font-bold tracking-wider uppercase text-cyan-brand/60">Virement / Carte</div>
+              <div id="ppay-method-label" class="text-[9px] font-bold tracking-wider uppercase text-cyan-brand/60">Virement</div>
             </div>
           </div>
 
@@ -682,7 +662,7 @@
             </div>
             <div>
               <div class="text-[10px] font-bold text-white">Garantie Yuko Vape</div>
-              <div class="text-[9px] text-smoke-400 leading-relaxed mt-0.5">Expédition 100% assurée. En cas de perte du colis par le transporteur, la marchandise est renvoyée gratuitement à nos frais.</div>
+              <div class="text-[9px] text-smoke-400 leading-relaxed mt-0.5">Expédition 100% assurée. Si un problème de livraison est confirmé de notre côté, votre commande est remboursée ou renvoyée gratuitement.</div>
             </div>
           </div>
 
@@ -799,8 +779,8 @@
           </div>
           <div class="faq-a">
             <div class="px-4 pb-4 pt-0">
-              <p class="text-[10px] text-smoke-400 leading-relaxed">Yuko Vape assume <strong class="text-green-400">100 % du risque de transport</strong>. Nous utilisons des lignes logistiques privées ultra-sécurisées. Dans le cas exceptionnel où votre colis serait intercepté ou déclaré officiellement "perdu" (suivi bloqué pendant plus de 10 jours ouvrés), nous <strong class="text-white">réexpédions gratuitement l'intégralité de votre commande sous 48h</strong>.</p>
-              <p class="text-[10px] text-smoke-400 leading-relaxed mt-2">Aucun remboursement n'est effectué — la garantie s'applique par le renvoi automatique d'un nouveau colis identique.</p>
+              <p class="text-[10px] text-smoke-400 leading-relaxed">Yuko Vape assume <strong class="text-green-400">100 % du risque de transport</strong>. Nous utilisons des lignes logistiques privées ultra-sécurisées. Dans le cas exceptionnel où votre colis serait intercepté ou déclaré officiellement "perdu" (suivi bloqué pendant plus de 10 jours ouvrés), nous <strong class="text-white">vous remboursons ou vous renvoyons gratuitement l'intégralité de votre commande</strong>, dès que le problème est confirmé de notre côté.</p>
+              <p class="text-[10px] text-smoke-400 leading-relaxed mt-2">Vous n'avez rien à perdre : si le problème est confirmé, vous êtes remboursé ou votre commande est renvoyée.</p>
             </div>
           </div>
         </div>
@@ -872,7 +852,7 @@
           </div>
           <div>
             <div class="text-[10px] font-bold text-white mb-1">4. Garantie Colis</div>
-            <p class="text-[9px] text-smoke-400 leading-relaxed">En cas de perte avérée par le transporteur (suivi bloqué +10 jours ouvrés), Yuko Vape réexpédie l'intégralité de la commande gratuitement. Aucun remboursement n'est effectué — seul le renvoi s'applique.</p>
+            <p class="text-[9px] text-smoke-400 leading-relaxed">En cas de perte avérée par le transporteur (suivi bloqué +10 jours ouvrés), Yuko Vape rembourse ou renvoie gratuitement l'intégralité de la commande, dès que le problème est confirmé de notre côté.</p>
           </div>
           <div>
             <div class="text-[10px] font-bold text-white mb-1">5. Réclamations & SAV</div>
@@ -999,7 +979,7 @@
         </div>
       </div>
       <div class="glass rounded-xl px-3.5 py-3 border border-purple-500/15 bg-purple-500/[.03] mb-4">
-        <p class="text-[10px] text-purple-300 leading-relaxed"><strong>Pourquoi cette réduction ?</strong> Les processeurs de carte classent la vape comme "High Risk" et appliquent des frais excessifs. La crypto nous libère de ces intermédiaires — on vous reverse l'économie sous forme de remise.</p>
+        <p class="text-[10px] text-purple-300 leading-relaxed"><strong>Pourquoi cette réduction ?</strong> Le paiement en crypto n'a pas de frais bancaires : on vous reverse cette économie sous forme de remise.</p>
       </div>
       <div class="text-[9px] text-smoke-500 text-center">
         <p>Besoin d'aide ? Contactez-nous sur <a href="https://t.me/yukocontact" target="_blank" class="text-cyan-brand underline">@yukocontact</a></p>
@@ -1027,12 +1007,6 @@
     else{setTimeout(()=>{splashEl.classList.add('fade-out');appEl.style.opacity='1';sessionStorage.setItem('yuko_v','1');setTimeout(()=>{splashEl.remove();if(!sessionStorage.getItem('yuko_crypto_seen'))openCryptoWelcome()},600)},1800)}
 
     // STOCK COUNTER (stable per day — same value all day long)
-    const _stockSeed=(()=>{const d=new Date();return d.getFullYear()*10000+d.getMonth()*100+d.getDate()})();
-    function getStockCount(pid){
-      let h=0;for(let i=0;i<pid.length;i++){h=((h<<5)-h)+pid.charCodeAt(i)+_stockSeed;h|=0}
-      return 12+Math.abs(h)%36;
-    }
-
     // DEEP LINKING
     const startParam=tg?.initDataUnsafe?.start_param||new URLSearchParams(window.location.search).get('startapp')||new URLSearchParams(window.location.search).get('p')||'';
     function handleDeepLink(){
@@ -1393,7 +1367,6 @@
             <button onclick="tryAddToCart('${p.id}')" id="atc-${p.id}" class="w-full py-3.5 rounded-xl font-bold text-[12px] uppercase press" style="background:linear-gradient(135deg,#00F5D4,#00C4AA)!important;color:#080C14!important">
               ${renderAtcLabel(p)}
             </button>
-            <div class="stock-urgency">⚡ Plus que ${getStockCount(p.id)} unités disponibles</div>
           </div>
         </div>`}).join('');
       c.classList.remove('hidden');
@@ -1573,12 +1546,6 @@
 
     // ============= CHECKOUT =============
     // ============= TABS =============
-    let clientType='b2c';
-    function setClientType(t){clientType=t;
-      document.getElementById('ptab-b2c').classList.toggle('active',t==='b2c');document.getElementById('ptab-b2b').classList.toggle('active',t==='b2b');
-      document.getElementById('pform-b2c').classList.toggle('hidden',t!=='b2c');document.getElementById('pform-b2b').classList.toggle('hidden',t!=='b2b');
-    }
-
     // ============= VALIDATION =============
     document.addEventListener('blur',e=>{if(!e.target.classList.contains('field')||!e.target.hasAttribute('data-required'))return;e.target.classList.remove('valid','invalid');e.target.classList.add(e.target.value.trim()?'valid':'invalid')},true);
     document.addEventListener('input',e=>{if(e.target.classList.contains('field'))e.target.classList.remove('valid','invalid')},true);
@@ -1594,26 +1561,22 @@
       if(!cart.length){showToast('⚠️ Panier vide');return}
       const totalUnits=getCartUnits();
       if(totalUnits<MIN_ORDER){showToast(`⚠️ Minimum ${MIN_ORDER} puffs pour commander (${totalUnits}/${MIN_ORDER})`);return}
-      const prefix=clientType==='b2c'?'b2c':'b2b';
-      const form=document.getElementById('pform-'+prefix);const req=form.querySelectorAll('[data-required]');let valid=true;
+      const form=document.getElementById('pform-b2c');const req=form.querySelectorAll('[data-required]');let valid=true;
       req.forEach(inp=>{inp.classList.remove('valid','invalid');if(!inp.value.trim()){inp.classList.add('invalid');valid=false}else inp.classList.add('valid')});
       if(!valid){showToast('⚠️ Champs obligatoires manquants');const fi=form.querySelector('.invalid');if(fi)fi.focus();return}
-      let customer;
-      if(clientType==='b2c')customer={type:'particulier',name:val('pb2c-name'),address:val('pb2c-address'),zip:val('pb2c-zip'),city:val('pb2c-city'),phone:val('pb2c-phone')};
-      else customer={type:'professionnel',shop:val('pb2b-shop'),siret:val('pb2b-siret')||null,address:val('pb2b-address'),zip:val('pb2b-zip'),city:val('pb2b-city'),phone:val('pb2b-phone')};
+      const customer={type:'client',name:val('pb2c-name'),address:val('pb2c-address'),zip:val('pb2c-zip'),city:val('pb2c-city'),phone:val('pb2c-phone')};
       const notes=document.getElementById('porder-notes').value.trim();
       const orderId=generateOrderId();
       const rawTotal=+getCartTotal().toFixed(2);
       const isCrypto=paymentMethod==='crypto';
       const finalTotal=isCrypto?+(rawTotal*(1-CRYPTO_DISCOUNT)).toFixed(2):rawTotal;
-      const clientName=customer.type==='professionnel'?customer.shop:customer.name;
+      const clientName=customer.name;
       let lines=['🚀 BON DE COMMANDE INTERNE — YUKO VAPE','',
         'Bonjour l\'équipe Yuko Vape, je viens de valider ma commande depuis la Mini App. Voici mes informations pour l\'expédition :','',
         '🆔 Commande : '+orderId,
         '👤 Client : '+clientName,
         '📍 Adresse : '+customer.address+', '+customer.zip+' '+customer.city,
         '📞 Tél : '+customer.phone];
-      if(customer.type==='professionnel'&&customer.siret)lines.push('SIRET : '+customer.siret);
       lines.push('','─────────────────','📦 DÉTAIL DES ARTICLES :','');
       cart.forEach((c,i)=>{
         lines.push((i+1)+'. '+c.name);
@@ -1629,7 +1592,7 @@
         lines.push('Mode de Paiement : Éco-Crypto (-8%)');
         lines.push('Remise appliquée : -'+formatPrice(+(rawTotal-finalTotal).toFixed(2)));
       }else{
-        lines.push('Mode de Paiement : Virement / Carte');
+        lines.push('Mode de Paiement : Virement');
       }
       lines.push('','🔗 TOTAL NET À RÉGLER : '+formatPrice(finalTotal));
       if(totalUnits>=70)lines.push('','🎁 PROMO : 10 puffs offertes (1 boîte bonus — parfum choisi par Yuko)');
@@ -1704,19 +1667,10 @@
       const dateFr=now.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
       const subtotal=savedCart.reduce((s,c)=>s+c.lineTotal,0);
 
-      let customerBlock='';
-      if(customer.type==='professionnel'){
-        customerBlock=`<div style="font-weight:700;font-size:13px;margin-bottom:2px">${esc(customer.shop)}</div>
-          ${customer.siret?`<div style="font-size:10px;color:#666">SIRET : ${esc(customer.siret)}</div>`:''}
+      const customerBlock=`<div style="font-weight:700;font-size:13px;margin-bottom:2px">${esc(customer.name)}</div>
           <div style="font-size:11px;color:#444">${esc(customer.address)}</div>
           <div style="font-size:11px;color:#444">${esc(customer.zip)} ${esc(customer.city)}</div>
           <div style="font-size:11px;color:#444">Tél : ${esc(customer.phone)}</div>`;
-      }else{
-        customerBlock=`<div style="font-weight:700;font-size:13px;margin-bottom:2px">${esc(customer.name)}</div>
-          <div style="font-size:11px;color:#444">${esc(customer.address)}</div>
-          <div style="font-size:11px;color:#444">${esc(customer.zip)} ${esc(customer.city)}</div>
-          <div style="font-size:11px;color:#444">Tél : ${esc(customer.phone)}</div>`;
-      }
 
       const fp=(n)=>n.toFixed(2).replace('.',',')+' €';
 
@@ -1760,13 +1714,13 @@
             <div style="font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:4px">Émetteur</div>
             <div style="font-size:11px;font-weight:600;color:#333">YUKO VAPE DISTRIBUTION</div>
             <div style="font-size:10px;color:#666">Grossiste Puffs Premium</div>
-            <div style="font-size:10px;color:#666">Europe — @yukovape</div>
+            <div style="font-size:10px;color:#666">Europe — @yukocontact</div>
           </div>
         </div>
 
         <!-- CLIENT -->
         <div style="background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:14px 16px;margin-bottom:20px">
-          <div style="font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:6px">Client ${customer.type==='professionnel'?'Professionnel':'Particulier'}</div>
+          <div style="font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:6px">Client</div>
           ${customerBlock}
         </div>
 
@@ -1792,7 +1746,7 @@
         <div style="margin-top:16px;display:flex;gap:10px">
           <div style="flex:1;background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:10px 12px">
             <div style="font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;margin-bottom:3px">Mode de paiement</div>
-            <div style="font-size:11px;font-weight:600">${isCrypto?'Crypto (USDT/BTC/ETH)':'Virement / Carte bancaire'}</div>
+            <div style="font-size:11px;font-weight:600">${isCrypto?'Crypto (USDT/BTC/ETH)':'Virement bancaire'}</div>
           </div>
           <div style="flex:1;background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:10px 12px">
             <div style="font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;margin-bottom:3px">Logistique</div>
@@ -1854,24 +1808,30 @@
       cart=[];saveCart();updateCartBar();
       haptic();
 
-      if(tg&&typeof tg.sendData==='function'){
-        try{
-          const payload=JSON.stringify({
-            orderId:d.orderId,
-            total:d.savedTotal,
-            isCrypto:d.isCrypto,
-            customer:d.customer,
-            items:d.savedCart.map(c=>({productId:c.productId,name:c.name,flavor:c.flavor,nicotine:c.nicotine,qty:c.qty,unitPrice:c.unitPrice,lineTotal:c.lineTotal}))
-          });
-          tg.sendData(payload);
-          return;
-        }catch(e){}
-      }
-
       showConfirmationScreen(d.orderId,d.savedCart,d.savedTotal,d.customer,d.message,d.isCrypto,d.rawTotal);
+      openOrderChat();
     }
 
+    // Ouvre la discussion avec @yukocontact, message de commande déjà écrit (il ne reste qu'à appuyer sur Envoyer)
+    const ORDER_CONTACT='yukocontact';
+    function openOrderChat(){
+      const msg=window._orderMessage||'';
+      const url='https://t.me/'+ORDER_CONTACT+(msg?'?text='+encodeURIComponent(msg):'');
+      try{
+        if(tg&&typeof tg.openTelegramLink==='function'){tg.openTelegramLink(url);return}
+      }catch(e){}
+      window.open(url,'_blank');
+    }
+    function copyOrderSummary(){
+      const msg=window._orderMessage||'';
+      const done=()=>showToast('✅ Récapitulatif copié — collez-le dans la discussion');
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done).catch(()=>fallbackCopy(msg,done))}
+      else fallbackCopy(msg,done);
+    }
+    function fallbackCopy(txt,cb){const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');cb()}catch(e){showToast('⚠️ Copie impossible')}document.body.removeChild(t)}
+
     function showConfirmationScreen(orderId,savedCart,savedTotal,customer,message,isCrypto,rawTotal){
+      window._orderMessage=message;
       document.getElementById('confirmation-overlay').classList.remove('hidden');
       const ci=document.getElementById('confirmation-inner');
       ci.innerHTML=`
@@ -1897,10 +1857,11 @@
             </div>
             ${isCrypto?'<div class="text-[9px] text-purple-400/60 text-right mt-1">🟣 Paiement en crypto (USDT/BTC/ETH)</div>':''}
           </div>
-          <p class="text-[11px] text-smoke-400 mb-4">Appuyez sur le bouton ci-dessous pour envoyer votre commande à <strong class="text-white">@yukocontact</strong> sur Telegram.</p>
-          <a href="https://t.me/yukocontact?text=${encodeURIComponent(message)}" target="_blank" class="ripple block w-full btn-gradient text-dark-900 font-display font-bold py-4 rounded-2xl text-[13px] tracking-wider uppercase press shadow-[0_0_30px_rgba(0,245,212,.15)] text-center no-underline" style="text-decoration:none">
+          <p class="text-[11px] text-smoke-400 mb-4">Telegram s'ouvre avec votre commande déjà écrite : <strong class="text-white">appuyez simplement sur Envoyer</strong> à <strong class="text-white">@yukocontact</strong>. Pas ouvert ? Utilisez le bouton ci-dessous.</p>
+          <button onclick="openOrderChat()" class="ripple block w-full btn-gradient text-dark-900 font-display font-bold py-4 rounded-2xl text-[13px] tracking-wider uppercase press shadow-[0_0_30px_rgba(0,245,212,.15)] text-center">
             Ouvrir Telegram pour envoyer
-          </a>
+          </button>
+          <button onclick="copyOrderSummary()" class="w-full mt-2 text-smoke-300 text-[11px] font-semibold py-3 press" style="border:1px solid rgba(255,255,255,.08);border-radius:14px">📋 Copier le récapitulatif</button>
           <button onclick="document.getElementById('confirmation-overlay').classList.add('hidden');switchTab('catalogue')" class="w-full mt-3 text-smoke-400 text-[11px] font-semibold py-3 press">Retour au catalogue</button>
         </div>`;
     }
@@ -1916,7 +1877,7 @@
       if(cl)cl.classList.toggle('selected',method==='classic');
       if(cr){cr.classList.remove('selected');cr.classList.toggle('crypto-selected',method==='crypto')}
       const ml=document.getElementById('ppay-method-label');
-      if(ml){ml.textContent=method==='crypto'?'Éco-Crypto -8%':'Virement / Carte';ml.style.color=method==='crypto'?'#a855f7':''}
+      if(ml){ml.textContent=method==='crypto'?'Éco-Crypto -8%':'Virement';ml.style.color=method==='crypto'?'#a855f7':''}
       updatePanierPrices();
       haptic();
     }
@@ -1934,7 +1895,7 @@
     function saveOrderToHistory(orderId,items,total,customer){
       const history=getOrderHistory();
       const d=new Date();
-      history.unshift({id:orderId,items:items.map(c=>({name:c.name,flavor:c.flavor||c.selectedFlavor,qty:c.qty,lineTotal:c.lineTotal})),total:formatPrice(total),totalRaw:total,customerName:customer.type==='professionnel'?customer.shop:customer.name,date:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),step:1});
+      history.unshift({id:orderId,items:items.map(c=>({name:c.name,flavor:c.flavor||c.selectedFlavor,qty:c.qty,lineTotal:c.lineTotal})),total:formatPrice(total),totalRaw:total,customerName:customer.name,date:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),step:1});
       if(history.length>20)history.length=20;
       localStorage.setItem('yuko_orders',JSON.stringify(history));
     }

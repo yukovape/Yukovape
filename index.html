@@ -3190,18 +3190,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
     /* ---------- panier : regroupement par modèle ---------- */
     function cartExtras(){
       var m=cartMargin(),h='';
-      var tot={};cart.forEach(function(c){tot[c.productId]=(tot[c.productId]||0)+c.qty});
       var next='';
-      Object.keys(tot).forEach(function(pid){
-        if(next)return;
-        var p=products.find(function(x){return x.id===pid});if(!p)return;
-        var cur=tierFor(p,tot[pid]),i=p.tiers.indexOf(cur);
-        if(i<p.tiers.length-1){
-          var nx=p.tiers[i+1],manque=nx.min-tot[pid];
-          var gain=Math.round(tot[pid]*(cur.price-nx.price));
-          if(gain>0){var npn=nameParts(p);next='<div class="ce-n">Ajoute <b>'+manque+' pièces</b> de '+(npn.brand?titleCase(npn.brand)+' ':'')+npn.model+' : tout ce modèle passe à '+money(nx.price)+'<span class="ok"> (−'+gain+' € sur ta commande)</span></div>';}
-        }
-      });
       var bits=[];
       if(m.saved>0)bits.push('tu économises <b>'+m.saved+' €</b> grâce aux prix dégressifs');
       if(m.benefit>0)bits.push('bénéfice estimé <b>+'+m.benefit+' €</b> à '+RESALE_DEFAULT+' € la pièce');
@@ -3567,27 +3556,47 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
         var g=byId[c.productId];g.lines.push(c);g.qty+=c.qty;g.total+=c.lineTotal;
       });
 
+      if(!window.modelOpen)window.modelOpen={};
+      var modelOpen=window.modelOpen;
       itemsEl.innerHTML=groups.map(function(g){
         var p=products.find(function(x){return x.id===g.pid});
         var np=p?nameParts(p):{brand:'',model:g.name};
+        var bl=np.brand?((np.brand.indexOf(' ')<0&&np.brand.length<=4)?np.brand:titleCase(np.brand)):'';
+        var full=(bl?bl+' ':'')+np.model;
         var unit=g.lines[0]?g.lines[0].unitPrice:0;
-        var tl=g.lines[0]?g.lines[0].tierLabel:'';
+        if(modelOpen[g.pid]===undefined)modelOpen[g.pid]=(groups.length===1);
+        var open=modelOpen[g.pid];
         var lines=g.lines.map(function(c){
-          return'<div class="cg-l" id="cart-item-'+c.cartId+'">'+
-            '<div class="cg-f"><div class="cg-fn">'+(c.flavor||'')+((c.nicotine&&p&&p.nicotineOptions&&p.nicotineOptions.length>1)?' · '+c.nicotine:'')+'</div></div>'+
-            '<div class="cg-c"><button type="button" class="sq sm" onclick="changeCartQty('+c.cartId+',-10)">−</button>'+
-            '<span class="cg-q">'+boxes(c.qty)+'</span>'+
-            '<button type="button" class="sq sm on" onclick="changeCartQty('+c.cartId+',10)">+</button></div>'+
-            '<div class="cg-t">'+money(c.lineTotal)+'</div>'+
-            '<button type="button" class="cg-x" onclick="animateCartRemove('+c.cartId+')" aria-label="Supprimer">'+
+          return'<div class="cgr" id="cart-item-'+c.cartId+'">'+
+            '<div class="cgr-l"><div class="cgr-n">'+(c.flavor||'')+((c.nicotine&&p&&p.nicotineOptions&&p.nicotineOptions.length>1)?' · '+c.nicotine:'')+'</div>'+
+            '<div class="cgr-c">'+c.qty+' pièces × '+money(c.unitPrice)+'</div></div>'+
+            '<div class="cgr-q"><button type="button" class="sq sm" onclick="changeCartQty('+c.cartId+',-10)" aria-label="Retirer une boîte">−</button>'+
+            '<span class="cgr-b">'+boxes(c.qty)+'</span>'+
+            '<button type="button" class="sq sm on" onclick="changeCartQty('+c.cartId+',10)" aria-label="Ajouter une boîte">+</button></div>'+
+            '<div class="cgr-t">'+money(c.lineTotal)+'</div>'+
+            '<button type="button" class="cgr-x" onclick="animateCartRemove('+c.cartId+')" aria-label="Supprimer">'+
             '<svg viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div>';
         }).join('');
-        return'<div class="cg">'+
-          '<div class="cg-h"><div class="cg-img">'+(p?'<img src="'+p.image+'" alt="" loading="lazy">':'')+'</div>'+
-          '<div class="cg-ht"><div class="cg-n">'+(np.brand?titleCase(np.brand)+' ':'')+np.model+'</div><div class="cg-s">'+g.qty+' pièces · '+money(unit)+' la pièce</div></div>'+
-          (tl?'<div class="cg-b">prix dès '+tl.replace('+','')+' pièces</div>':'')+'</div>'+
-          '<div class="cg-ls">'+lines+'</div>'+
-          '<div class="cg-sub"><span>Sous-total</span><b>'+money(+g.total.toFixed(2))+'</b></div></div>';
+        var nudge='';
+        if(p&&p.tiers){
+          var cur=tierFor(p,g.qty),ti=p.tiers.indexOf(cur);
+          if(ti<p.tiers.length-1){
+            var nx=p.tiers[ti+1],manque=nx.min-g.qty,gain=Math.round(g.qty*(cur.price-nx.price));
+            if(gain>0)nudge='<div class="cg-nx">Encore <b>'+manque+' pièces</b> de ce modèle et le prix passe à '+money(nx.price)+' · tu gagnes '+gain+' €</div>';
+          }
+        }
+        return'<div class="cg'+(open?' open':'')+'">'+
+          '<button type="button" class="cg-h" onclick="toggleModel(\''+g.pid+'\')" aria-expanded="'+(open?'true':'false')+'">'+
+          '<div class="cg-img">'+(p?'<img src="'+p.image+'" alt="" loading="lazy">':'')+'</div>'+
+          '<div class="cg-ht"><div class="cg-top"><div class="cg-n">'+full+'</div>'+
+          '<div class="cg-tot">'+money(+g.total.toFixed(2))+'</div></div>'+
+          '<div class="cg-s">'+g.qty+' pièces à '+money(unit)+' · '+g.lines.length+' parfum'+(g.lines.length>1?'s':'')+'</div></div>'+
+          '<div class="cg-tog" aria-hidden="true"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></div></button>'+
+          '<div class="cg-body">'+
+          '<div class="cgr-head"><span>Parfum</span><span>Boîtes</span><span>Total</span><span></span></div>'+
+          lines+
+          '<div class="cg-sub"><span>Total · '+g.qty+' pièces</span><b>'+money(+g.total.toFixed(2))+'</b></div></div>'+
+          nudge+'</div>';
       }).join('');
 
       if(minWarn){minWarn.className='';minWarn.innerHTML=cartMilestone(units)+giftPicker(units)}
@@ -3735,6 +3744,42 @@ function goStep1(silent){
   if(!silent&&cart.length&&typeof renderPanierPage==='function')renderPanierPage();
 }
 (function(){var _s=switchTab;window.switchTab=function(t){if(t==='panier')goStep1(true);return _s(t)};})();
+</script>
+<style>
+.cg{overflow:hidden}
+.cg-h{display:flex;align-items:flex-start;gap:10px;width:100%;padding:12px;border:none;background:none;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cg-h .cg-ht{flex:1;min-width:0}
+.cg-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cg-top .cg-n{flex:1;min-width:0}
+.cg-tot{flex:none;font-size:15px;font-weight:700;color:var(--text);line-height:19px}
+.cg-tog{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:13px;background:var(--bd);color:var(--text);align-self:center}
+.cg-tog svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .25s ease}
+.cg.open .cg-tog svg{transform:rotate(180deg)}
+.cg-body{display:none;padding:0 12px}
+.cg.open .cg-body{display:block}
+.cgr-head{display:grid;grid-template-columns:1fr 84px 58px 18px;gap:6px;font-size:11px;color:var(--muted);padding:7px 0;border-top:1px solid var(--bd)}
+.cgr-head span:nth-child(2){text-align:center}
+.cgr-head span:nth-child(3){text-align:right}
+.cgr{display:grid;grid-template-columns:1fr 84px 58px 18px;gap:6px;align-items:center;padding:9px 0;border-top:1px solid var(--bd)}
+.cgr-l{min-width:0}
+.cgr-n{font-size:13px;font-weight:600;color:var(--text);line-height:17px}
+.cgr-c{font-size:11px;color:var(--muted);margin-top:1px}
+.cgr-q{display:flex;align-items:center;justify-content:center;gap:5px}
+.cgr-b{font-size:13px;font-weight:700;min-width:14px;text-align:center;color:var(--text)}
+.cgr-t{font-size:13px;font-weight:700;text-align:right;color:var(--text)}
+.cgr-x{border:none;background:none;padding:0;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.cgr-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.cg-sub{padding:10px 0 12px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.cg-sub b{font-size:15px;font-weight:700;color:var(--text)}
+.cg-nx{margin:0 12px 12px;background:var(--oksoft);color:var(--ok);border-radius:10px;padding:8px 10px;font-size:12px;line-height:17px;font-weight:600}
+</style>
+<script>
+function toggleModel(pid){
+  if(!window.modelOpen)window.modelOpen={};
+  window.modelOpen[pid]=!window.modelOpen[pid];
+  if(typeof haptic==='function')haptic();
+  if(typeof renderPanierPage==='function')renderPanierPage();
+}
 </script>
 </body>
 </html>

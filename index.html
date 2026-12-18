@@ -586,6 +586,55 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
 .ms-sc{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 .ms-now{font-weight:700;color:var(--text)}
 .pp-incart{margin:12px 16px 0;padding:8px 12px;border-radius:10px;background:var(--accsoft);color:var(--accent);font-size:13px;font-weight:600}
+
+
+/* ═══════════ v3 : marge, packs, confiance ═══════════ */
+.pk-h{font-size:13px;font-weight:700;color:var(--text);padding:0 16px 8px}
+.pk-row{display:flex;gap:10px;overflow-x:auto;padding:0 16px 14px;-webkit-overflow-scrolling:touch}
+.pk-row::-webkit-scrollbar{display:none}
+.pk{flex:0 0 176px;min-height:158px;text-align:left;background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:12px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.pk.re{flex:0 0 200px;border-color:var(--accent);background:var(--accsoft)}
+.pk-n{font-size:14px;font-weight:700;color:var(--text);line-height:18px}
+.pk-q{font-size:13px;font-weight:600;color:var(--accent)}
+.pk-s{font-size:12px;color:var(--muted);line-height:16px}
+.pk-c{margin-top:auto;height:34px;border-radius:9px;background:var(--accsoft);color:var(--accent);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.mg{background:var(--oksoft);border-radius:12px;padding:12px 14px}
+.mg-l{font-size:13px;color:var(--muted)}
+.mg-l b{color:var(--text)}
+.mg-v{font-size:22px;font-weight:700;color:var(--ok);margin-top:2px}
+.mg-v span{font-size:13px;font-weight:500;color:var(--muted)}
+.mg-b{margin-top:6px;background:none;border:none;padding:0;color:var(--accent);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:underline}
+.auto-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.auto-row span{font-size:12px;color:var(--muted);width:100%}
+.chip.sm{height:32px;padding:0 12px;font-size:12px}
+.spec{border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--surf)}
+.spec-r{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid var(--bd);font-size:13px}
+.spec-r:last-child{border-bottom:none}
+.spec-r span{color:var(--muted)}
+.spec-r b{color:var(--text);font-weight:600;text-align:right}
+.pcard-alert{margin-top:8px;height:36px;width:100%;border-radius:10px;border:1px solid var(--bd);background:var(--surf);font-size:12px;font-weight:600;color:var(--accent);font-family:inherit;cursor:pointer;padding:0 6px}
+.ce{background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:12px 0 2px}
+.ce-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--muted);padding:3px 0}
+.ce-r b{font-size:15px;font-weight:700;white-space:nowrap}
+.ce-r b.ok{color:var(--ok)}
+.trust{margin:22px 16px 0}
+.trust h3{font-size:15px;font-weight:700;color:var(--text);margin:0 0 10px}
+.tr-l{display:flex;flex-direction:column;gap:8px}
+.tr-i{display:flex;gap:10px;align-items:flex-start;background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.tr-i svg{flex-shrink:0;color:var(--accent);margin-top:1px}
+.tr-t{font-size:14px;font-weight:600;color:var(--text)}
+.tr-d{font-size:13px;color:var(--muted);line-height:18px;margin-top:2px}
+.age{position:fixed;inset:0;z-index:300;background:rgba(16,24,40,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.ag-card{background:var(--surf);border-radius:18px;padding:24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(16,24,40,.3)}
+.ag-card img{height:54px;margin:0 auto 14px;display:block}
+.ag-card h3{font-size:18px;font-weight:700;margin:0 0 8px;color:var(--text)}
+.ag-card p{font-size:14px;color:var(--muted);line-height:20px;margin:0 0 18px}
+.ag-y{width:100%;height:52px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+.ag-n{width:100%;height:46px;margin-top:8px;border-radius:12px;border:1px solid var(--bd);background:var(--surf);color:var(--muted);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.tier-note{font-size:12px;color:var(--muted);margin-top:6px}
+.ce-n{font-size:13px;color:var(--muted);line-height:18px;padding:8px 0 2px;border-top:1px solid var(--bd);margin-top:6px}
+.ce-n b{color:var(--text)}
+.ce-n .ok{color:var(--ok);font-weight:600}
 </style>
 </head>
 <body class="min-h-screen">
@@ -595,7 +644,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
     <div class="crypto-welcome-card">
       <div class="text-center mb-5">
         <div class="shimmer-badge inline-block px-3 py-1 rounded-full text-[8px] font-extrabold tracking-widest uppercase text-purple-300 mb-4">Nouveauté</div>
-        <h3 class="font-display text-[20px] font-bold tracking-wide uppercase leading-tight">🚀 L'Option<br><span class="text-purple-400">Éco-Crypto</span> débarque</h3>
+        <h3 class="font-display text-[20px] font-bold tracking-wide uppercase leading-tight">Payer en <span class="text-purple-400">crypto</span> : −8 %</h3>
         <p class="text-[11px] text-smoke-400 mt-2">Une nouvelle façon de commander, plus intelligente.</p>
       </div>
 
@@ -727,79 +776,18 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
     </section>
     <div class="cat-search"><div class="wrap"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="search-input" type="text" placeholder="Rechercher un produit ou un parfum" oninput="filterProducts()"></div></div>
     <div class="chips" id="brand-chips"></div>
+    <div id="packs"></div>
     <div id="skeletons" class="cat-grid"><div class="pcard"><div class="pcard-img"></div><div class="pcard-body"><div class="pcard-name"></div></div></div><div class="pcard"><div class="pcard-img"></div><div class="pcard-body"><div class="pcard-name"></div></div></div></div>
     <div id="product-list" class="hidden"></div>
 
-    <!-- REVIEWS -->
-    <section class="mt-8 reveal">
-      <div class="flex items-center justify-between px-5 mb-3">
-        <h3 class="font-display text-[10px] font-bold tracking-[.3em] uppercase">Ils nous font <span class="text-cyan-brand">confiance</span></h3>
-        <div class="flex items-center gap-1.5">
-          <span class="review-stars">★★★★★</span>
-          <span class="text-[10px] font-bold text-white/70">4,8/5</span>
-        </div>
-      </div>
-      <div class="reviews-track">
-        <div class="review-card">
-          <div class="review-stars mb-2">★★★★★</div>
-          <p class="text-[11px] text-smoke-400 leading-relaxed mb-3">"Commande reçue en 8 jours, produits authentiques. La 30K part très vite en boutique, je viens de recommander."</p>
-          <div class="flex items-center justify-between">
-            <div><div class="text-[10px] font-bold text-white">Tabac Presse du Centre</div><div class="text-[9px] text-smoke-500">Lyon · Client Pro</div></div>
-            <span class="text-[8px] font-bold uppercase tracking-wider text-green-400/80 bg-green-400/10 px-2 py-1 rounded-md">✓ Vérifié</span>
-          </div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars mb-2">★★★★★</div>
-          <p class="text-[11px] text-smoke-400 leading-relaxed mb-3">"Sceptique au début, mais le suivi est sérieux et les prix imbattables. 3e commande en cours."</p>
-          <div class="flex items-center justify-between">
-            <div><div class="text-[10px] font-bold text-white">Mehdi</div><div class="text-[9px] text-smoke-500">Marseille</div></div>
-            <span class="text-[8px] font-bold uppercase tracking-wider text-green-400/80 bg-green-400/10 px-2 py-1 rounded-md">✓ Vérifié</span>
-          </div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars mb-2">★★★★<span style="color:rgba(245,158,11,.25)">★</span></div>
-          <p class="text-[11px] text-smoke-400 leading-relaxed mb-3">"Bon rapport qualité/prix. Deux jours de retard sur ma première livraison mais le SAV a répondu direct."</p>
-          <div class="flex items-center justify-between">
-            <div><div class="text-[10px] font-bold text-white">Vape Store 78</div><div class="text-[9px] text-smoke-500">Yvelines · Client Pro</div></div>
-            <span class="text-[8px] font-bold uppercase tracking-wider text-green-400/80 bg-green-400/10 px-2 py-1 rounded-md">✓ Vérifié</span>
-          </div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars mb-2">★★★★★</div>
-          <p class="text-[11px] text-smoke-400 leading-relaxed mb-3">"Le paiement crypto -8% fonctionne vraiment, transfert validé en 10 minutes. Rien à redire."</p>
-          <div class="flex items-center justify-between">
-            <div><div class="text-[10px] font-bold text-white">Lucas</div><div class="text-[9px] text-smoke-500">Bruxelles</div></div>
-            <span class="text-[8px] font-bold uppercase tracking-wider text-green-400/80 bg-green-400/10 px-2 py-1 rounded-md">✓ Vérifié</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHY US -->
-    <section class="mt-8 mx-5 reveal">
-      <h3 class="font-display text-[10px] font-bold tracking-[.3em] uppercase text-center mb-4">Pourquoi nous <span class="text-cyan-brand">choisir</span> ?</h3>
-      <div class="grid grid-cols-3 gap-2.5">
-        <div class="glass-card rounded-2xl p-3 text-center">
-          <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-cyan-brand/[.08] flex items-center justify-center" style="box-shadow:0 0 20px rgba(26,107,135,.08)">
-            <svg class="w-4 h-4 text-cyan-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
-          </div>
-          <p class="text-[8px] font-bold tracking-wider uppercase text-white/70">Expédition</p>
-          <p class="text-[8px] font-bold tracking-wider uppercase text-cyan-brand/60">24-48h</p>
-        </div>
-        <div class="glass-card rounded-2xl p-3 text-center">
-          <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-purple-500/[.08] flex items-center justify-center" style="box-shadow:0 0 20px rgba(26,107,135,.08)">
-            <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-          </div>
-          <p class="text-[8px] font-bold tracking-wider uppercase text-white/70">Garantie</p>
-          <p class="text-[8px] font-bold tracking-wider uppercase text-purple-400/60">100%</p>
-        </div>
-        <div class="glass-card rounded-2xl p-3 text-center">
-          <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-green-500/[.08] flex items-center justify-center" style="box-shadow:0 0 20px rgba(34,197,94,.08)">
-            <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <p class="text-[8px] font-bold tracking-wider uppercase text-white/70">Prix</p>
-          <p class="text-[8px] font-bold tracking-wider uppercase text-green-400/60">Usine</p>
-        </div>
+    <!-- CONFIANCE -->
+    <section class="trust">
+      <h3>Commander en toute confiance</h3>
+      <div class="tr-l">
+        <div class="tr-i"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="18" cy="18.5" r="1.8"/></svg><div><div class="tr-t">Exp&eacute;dition 24 &agrave; 48 h</div><div class="tr-d">Ton colis part dans les 24 &agrave; 48 h qui suivent la r&eacute;ception du paiement. Le num&eacute;ro de suivi t'est envoy&eacute; d&egrave;s la prise en charge.</div></div></div>
+        <div class="tr-i"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l7.5 3v6c0 4.2-3 7.5-7.5 9-4.5-1.5-7.5-4.8-7.5-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><div class="tr-t">Colis bloqu&eacute; ou perdu : on assume</div><div class="tr-d">Si un probl&egrave;me de livraison est confirm&eacute; de notre c&ocirc;t&eacute;, ta commande est renvoy&eacute;e ou rembours&eacute;e.</div></div></div>
+        <div class="tr-i"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L4 21l1.1-3.6A8.4 8.4 0 1 1 21 11.5z"/></svg><div><div class="tr-t">Une &eacute;quipe joignable</div><div class="tr-d">Une question avant ou apr&egrave;s la commande ? &Eacute;cris sur Telegram &agrave; <a href="https://t.me/yukocontact" target="_blank" style="color:var(--accent);font-weight:600">@yukocontact</a>.</div></div></div>
+        <div class="tr-i"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg><div><div class="tr-t">Produits authentiques</div><div class="tr-d">Mod&egrave;les Al Fakher, JNR Falcon et Razz Bar, vendus uniquement par bo&icirc;tes compl&egrave;tes de 10 pi&egrave;ces.</div></div></div>
       </div>
     </section>
     <!-- FOOTER -->
@@ -863,6 +851,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
             </div>
           </div>
         </div>
+        <div id="cart-extras"></div>
         <div id="panier-total-section" class="hidden">
           <div class="flex justify-between items-center pt-3 mb-6" style="display:none">
             <span class="text-sm font-semibold text-smoke-400">Total</span>
@@ -903,7 +892,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
                   </div>
                   <div class="flex-1">
                     <div class="flex items-center gap-2">
-                      <div class="text-[12px] font-bold text-white">Éco-Crypto</div>
+                      <div class="text-[12px] font-bold text-white">Paiement crypto</div>
                       <span class="text-[8px] font-extrabold tracking-wider uppercase px-2 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-400">-8%</span>
                     </div>
                     <div class="text-[9px] text-smoke-500 mt-0.5">USDT · ETH</div>
@@ -1103,6 +1092,18 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
 
   </div>
 
+
+  <!-- 18 ANS -->
+  <div class="age" id="age-gate">
+    <div class="ag-card">
+      <img src="logo.png" alt="YUKO VAPE" onerror="this.style.display='none'">
+      <h3>R&eacute;serv&eacute; aux adultes</h3>
+      <p>Nos produits contiennent de la nicotine. La vente est interdite aux mineurs.</p>
+      <button type="button" class="ag-y" onclick="ageOk()">J'ai 18 ans ou plus</button>
+      <button type="button" class="ag-n" onclick="ageNo()">J'ai moins de 18 ans</button>
+    </div>
+  </div>
+
   <!-- STICKY COMMANDER BAR -->
   <div class="sticky-cmd" id="sticky-cmd">
     <div class="sticky-cmd-inner">
@@ -1231,8 +1232,8 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
     // SPLASH
     const splashEl=document.getElementById('splash'),appEl=document.getElementById('app');
     const visited=sessionStorage.getItem('yuko_v');
-    if(visited){splashEl.remove();appEl.style.opacity='1';if(!sessionStorage.getItem('yuko_crypto_seen'))setTimeout(openCryptoWelcome,400)}
-    else{setTimeout(()=>{splashEl.classList.add('fade-out');appEl.style.opacity='1';sessionStorage.setItem('yuko_v','1');setTimeout(()=>{splashEl.remove();if(!sessionStorage.getItem('yuko_crypto_seen'))openCryptoWelcome()},600)},1800)}
+    if(visited){splashEl.remove();appEl.style.opacity='1'}
+    else{setTimeout(()=>{splashEl.classList.add('fade-out');appEl.style.opacity='1';sessionStorage.setItem('yuko_v','1');setTimeout(()=>{splashEl.remove()},600)},1800)}
 
     // STOCK COUNTER (stable per day — same value all day long)
     // DEEP LINKING
@@ -1822,7 +1823,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
       lines.push('Total : '+pcsLabel(totalUnits));
       lines.push('Sous-total : '+formatPrice(rawTotal));
       if(isCrypto){
-        lines.push('Mode de Paiement : Éco-Crypto (-8%)');
+        lines.push('Mode de Paiement : Paiement crypto (-8%)');
         lines.push('Remise appliquée : -'+formatPrice(+(rawTotal-finalTotal).toFixed(2)));
       }else{
         lines.push('Mode de Paiement : Virement');
@@ -1860,7 +1861,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
             <div class="text-[13px] font-bold ${isCrypto?'text-purple-400':'text-cyan-brand'}">${formatPrice(c.lineTotal)}</div>
           </div>`).join('')}
         </div>
-        ${isCrypto?`<div class="flex justify-between text-[10px] px-1 mb-1"><span class="text-smoke-400">Sous-total</span><span class="text-smoke-400 line-through">${formatPrice(rawTotal)}</span></div><div class="flex justify-between text-[10px] px-1 mb-2"><span class="text-purple-400 font-semibold">Remise Éco-Crypto -8%</span><span class="text-green-400 font-bold">-${formatPrice(+(rawTotal-savedTotal).toFixed(2))}</span></div>`:''}
+        ${isCrypto?`<div class="flex justify-between text-[10px] px-1 mb-1"><span class="text-smoke-400">Sous-total</span><span class="text-smoke-400 line-through">${formatPrice(rawTotal)}</span></div><div class="flex justify-between text-[10px] px-1 mb-2"><span class="text-purple-400 font-semibold">Remise Paiement crypto -8%</span><span class="text-green-400 font-bold">-${formatPrice(+(rawTotal-savedTotal).toFixed(2))}</span></div>`:''}
         <div class="glass rounded-xl px-4 py-3 flex justify-between items-center mb-5">
           <span class="text-[11px] font-semibold text-smoke-400">Total à payer</span>
           <span class="font-display text-xl font-bold ${isCrypto?'text-purple-400':'text-cyan-brand'}">${formatPrice(savedTotal)}</span>
@@ -1919,7 +1920,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
       let adjustmentsHtml='';
       if(isCrypto){
         adjustmentsHtml+=`<tr><td colspan="5" style="text-align:right;font-size:10px;color:#888;padding-top:6px">Sous-total HT</td><td style="text-align:right;font-size:11px;padding-top:6px">${fp(rawTotal)}</td></tr>`;
-        adjustmentsHtml+=`<tr><td colspan="5" style="text-align:right;font-size:10px;color:#1A6B87;font-weight:600">Remise Éco-Crypto (−8%)</td><td style="text-align:right;font-size:11px;color:#16a34a;font-weight:700">−${fp(+(rawTotal-savedTotal).toFixed(2))}</td></tr>`;
+        adjustmentsHtml+=`<tr><td colspan="5" style="text-align:right;font-size:10px;color:#1A6B87;font-weight:600">Remise Paiement crypto (−8%)</td><td style="text-align:right;font-size:11px;color:#16a34a;font-weight:700">−${fp(+(rawTotal-savedTotal).toFixed(2))}</td></tr>`;
       }
       adjustmentsHtml+=`<tr class="invoice-total-row"><td colspan="5" style="text-align:right">TOTAL NET À PAYER</td><td style="text-align:right;font-size:15px">${fp(savedTotal)}</td></tr>`;
 
@@ -2083,7 +2084,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
             <div class="text-[9px] font-bold tracking-widest uppercase text-smoke-500 mb-2">Récapitulatif</div>
             ${savedCart.map(c=>`<div class="flex justify-between items-center"><div><span class="text-[12px] font-semibold">${c.name}</span><span class="text-[10px] text-smoke-400 ml-2">${c.flavor}</span></div><div class="text-right"><span class="text-[10px] text-smoke-400">${pcsLabel(c.qty)}</span> <span class="text-[12px] font-bold text-cyan-brand">${formatPrice(c.lineTotal)}</span></div></div>`).join('')}
             ${savedCart.reduce((s,c)=>s+c.qty,0)>=70?'<div class="flex items-center gap-2 pt-2 mt-1" style="border-top:1px solid #E2E6EB"><span class="text-sm">🎁</span><span class="text-[10px] text-green-400 font-semibold">1 boîte offerte (10 puffs) — modèle au choix parmi ceux du panier</span></div>':''}
-            ${isCrypto?`<div class="flex justify-between items-center pt-2 mt-1" style="border-top:1px solid #E2E6EB"><span class="text-[10px] text-smoke-400">Sous-total</span><span class="text-[10px] text-smoke-400 line-through">${formatPrice(rawTotal)}</span></div><div class="flex justify-between items-center"><span class="text-[10px] text-purple-400 font-semibold">Remise Éco-Crypto -8%</span><span class="text-[10px] text-green-400 font-bold">-${formatPrice(+(rawTotal-savedTotal).toFixed(2))}</span></div>`:''}
+            ${isCrypto?`<div class="flex justify-between items-center pt-2 mt-1" style="border-top:1px solid #E2E6EB"><span class="text-[10px] text-smoke-400">Sous-total</span><span class="text-[10px] text-smoke-400 line-through">${formatPrice(rawTotal)}</span></div><div class="flex justify-between items-center"><span class="text-[10px] text-purple-400 font-semibold">Remise Paiement crypto -8%</span><span class="text-[10px] text-green-400 font-bold">-${formatPrice(+(rawTotal-savedTotal).toFixed(2))}</span></div>`:''}
             <div class="pt-2 mt-2 flex justify-between items-center" style="border-top:1px solid #E2E6EB">
               <span class="text-[11px] font-semibold text-smoke-400">Total à payer</span>
               <span class="font-display text-lg font-bold ${isCrypto?'text-purple-400':'text-cyan-brand'}">${formatPrice(savedTotal)}</span>
@@ -2110,7 +2111,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
       if(cl)cl.classList.toggle('selected',method==='classic');
       if(cr){cr.classList.remove('selected');cr.classList.toggle('crypto-selected',method==='crypto')}
       const ml=document.getElementById('ppay-method-label');
-      if(ml){ml.textContent=method==='crypto'?'Éco-Crypto -8%':'Virement';ml.style.color=method==='crypto'?'#1A6B87':''}
+      if(ml){ml.textContent=method==='crypto'?'Paiement crypto -8%':'Virement';ml.style.color=method==='crypto'?'#1A6B87':''}
       updatePanierPrices();
       haptic();
     }
@@ -2323,6 +2324,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
     const revealDelay=visited?250:2000;
     setTimeout(()=>{
       renderProductsFull();
+      ageGate();
       const sk=document.getElementById('skeletons');if(sk)sk.remove();
       updateCartBar();
       initRevealObserver();
@@ -2547,7 +2549,7 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
       window.scrollTo({top:0,behavior:'instant'});
       haptic();
       if(tab==='catalogue')renderProductsFull();
-      if(tab==='panier')renderPanierPage();
+      if(tab==='panier'){renderPanierPage();if(!sessionStorage.getItem('yuko_crypto_seen'))setTimeout(openCryptoWelcome,600)}
       if(tab==='suivi')loadSuiviFromHistory();
       updateStickyCmd();
     }
@@ -2609,12 +2611,366 @@ body #invoice-paper [class*="text-"]{font-size:revert-layer}
           '<div class="ci-tot">'+money(c.lineTotal)+'</div></div></div>';
       }).join('');
       if(minWarn){minWarn.className='';minWarn.innerHTML=cartMilestone(units)}
+      var ce=document.getElementById('cart-extras');if(ce)ce.innerHTML=(typeof cartExtras==='function')?cartExtras():'';
       updatePanierPrices();
     }
 
     /* ---------- divers ---------- */
     function renderMinOrderHero(){}
     function renderBonusCounter(){return''}
+
+
+
+    /* ═══════════════ REFONTE v3 — marge, packs, confiance, clarté ═══════════════ */
+    var RESALE_DEFAULT=20;
+
+    /* ---------- fiche technique ---------- */
+    function specsOf(p){
+      var out=[];
+      if(p.puffs)out.push(['Autonomie',p.puffs.toLowerCase()]);
+      (p.description||'').split('•').forEach(function(x){
+        x=x.trim();if(!x)return;
+        var l=x.toLowerCase();
+        if(l.indexOf('puff')>=0)return;
+        if(l.indexOf('usb')>=0)out.push(['Recharge','USB-C']);
+        else if(l.indexOf('écran')>=0||l.indexOf('ecran')>=0||l.indexOf('led')>=0)out.push(['Écran','oui']);
+        else if(l.indexOf('mesh')>=0)out.push(['Résistance',x.toLowerCase()]);
+        else if(l.indexOf('mode')>=0)out.push(['Mode',x.toLowerCase()]);
+        else out.push(['Type',x.toLowerCase()]);
+      });
+      if(p.selectedNicotine)out.push(['Nicotine',p.selectedNicotine]);
+      if(p.flavors&&p.flavors.length)out.push(['Parfums',p.flavors.length+' disponibles']);
+      out.push(['Conditionnement','boîte de 10 pièces']);
+      return out;
+    }
+
+    /* ---------- marge ---------- */
+    function marginBlock(p){
+      var q=selMaxQty(p)||MIN_QTY, unit=tierFor(p,q).price, r=p.resalePrice||RESALE_DEFAULT;
+      var perBox=Math.round((r-unit)*BOX);
+      return'<div class="mg">'+
+        '<div class="mg-l">Si tu revends <b>'+r+' €</b> la pièce</div>'+
+        '<div class="mg-v">+'+perBox+' € <span>de bénéfice par boîte</span></div>'+
+        '<button type="button" class="mg-b" onclick="openMargin()">Changer le prix de revente</button></div>';
+    }
+    function cartMargin(){
+      var benefit=0, saved=0;
+      cart.forEach(function(c){
+        var p=products.find(function(x){return x.id===c.productId});
+        var r=(p&&p.resalePrice)||RESALE_DEFAULT;
+        benefit+=c.qty*(r-c.unitPrice);
+        if(p&&p.tiers&&p.tiers[0])saved+=c.qty*(p.tiers[0].price-c.unitPrice);
+      });
+      return{benefit:Math.round(benefit),saved:Math.round(saved)};
+    }
+
+    /* ---------- assortiment automatique ---------- */
+    function autoAssort(n){
+      var p=products.find(function(x){return x.id===ppPid});if(!p)return;
+      var fl=(p.flavors||[]).slice(0,Math.max(1,Math.min(n,8)));
+      if(!fl.length)return;
+      var s={},i=0;
+      for(var k=0;k<n;k++){s[fl[i%fl.length]]=(s[fl[i%fl.length]]||0)+1;i++}
+      p.sel=s;haptic();renderProduct();
+      showToast('✅ '+n+' boîtes réparties sur '+Math.min(n,fl.length)+' parfums');
+    }
+
+    /* ---------- packs ---------- */
+    function packs(){
+      var dispo=products.filter(function(p){return p.inStock!==false&&p.flavors&&p.flavors.length});
+      return[
+        {id:'decouverte',nom:'Pack découverte',boites:3,txt:'3 boîtes · 30 pièces',sous:'Le minimum de commande, réparti sur 3 modèles',ids:dispo.slice(0,3).map(function(p){return p.id})},
+        {id:'boutique',nom:'Pack boutique',boites:7,txt:'7 boîtes · 70 pièces',sous:'Déclenche la boîte offerte',ids:dispo.slice(0,4).map(function(p){return p.id})},
+        {id:'gros',nom:'Pack gros volume',boites:10,txt:'10 boîtes · 100 pièces',sous:'Pour descendre vers les meilleurs prix',ids:dispo.slice(0,5).map(function(p){return p.id})}
+      ];
+    }
+    function renderPacks(){
+      var el=document.getElementById('packs');if(!el)return;
+      var hist=getOrderHistory();
+      var re=hist.length?'<button type="button" class="pk re" onclick="reorderLast()"><div class="pk-n">Recommander ma dernière commande</div><div class="pk-s">'+(hist[0].items||[]).length+' article'+(((hist[0].items||[]).length>1)?'s':'')+' · '+(hist[0].total||'')+'</div></button>':'';
+      el.innerHTML='<div class="pk-h">Commander vite</div><div class="pk-row">'+re+packs().map(function(k){
+        return'<button type="button" class="pk" onclick="addPack(\''+k.id+'\')"><div class="pk-n">'+k.nom+'</div><div class="pk-q">'+k.txt+'</div><div class="pk-s">'+k.sous+'</div><div class="pk-c">Ajouter</div></button>';
+      }).join('')+'</div>';
+    }
+    function addPack(id){
+      var k=packs().find(function(x){return x.id===id});if(!k)return;
+      var n=k.ids.length,base=Math.floor(k.boites/n),rest=k.boites-base*n,added=0;
+      k.ids.forEach(function(pid,i){
+        var p=products.find(function(x){return x.id===pid});if(!p)return;
+        var b=base+(i<rest?1:0);if(b<=0)return;
+        pushToCart(p,p.flavors[0],b*BOX);added+=b;
+      });
+      saveCart();haptic();updateCartBar();renderProductsFull();
+      showToast('✅ '+k.nom+' ajouté — '+added+' boîtes');
+    }
+    function reorderLast(){
+      var h=getOrderHistory();if(!h.length)return;
+      var n=0;
+      (h[0].items||[]).forEach(function(it){
+        var p=products.find(function(x){return x.id===it.productId||x.name===it.name});
+        if(!p||p.inStock===false||!it.qty)return;
+        pushToCart(p,it.flavor||p.flavors[0],it.qty);n+=it.qty;
+      });
+      if(!n){showToast('⚠️ Ces produits ne sont plus disponibles');return}
+      saveCart();haptic();updateCartBar();renderProductsFull();
+      showToast('✅ Dernière commande remise au panier');
+    }
+
+    /* ---------- fiche produit (v3) ---------- */
+    function ppBody(p){
+      var maxQ=selMaxQty(p)||MIN_QTY;
+      var cur=tierFor(p,maxQ);
+      var tiers='<div class="tier3">'+p.tiers.map(function(t){
+        var on=t.min===cur.min;
+        return'<button type="button" class="tier'+(on?' on':'')+'" onclick="jumpTier('+t.min+')">'+
+          '<span>'+t.min+' pièces et +</span><b>'+money(t.price)+'</b><i>'+boxLabel(t.min)+'</i></button>';
+      }).join('')+'</div>';
+      var hint,idx=p.tiers.indexOf(cur);
+      if(idx>=p.tiers.length-1)hint='<span class="ok">✓ Meilleur prix atteint</span>';
+      else{var nx=p.tiers[idx+1];hint='Encore <b>'+(nx.min-maxQ)+' pièces</b> du même parfum et le prix passe à <b>'+money(nx.price)+'</b>';}
+
+      var fl=p.flavors||[],s=selOf(p);
+      var rows=fl.map(function(f){
+        var n=s[f]||0,qty=n*BOX,t=tierFor(p,qty);
+        return'<div class="fl-row'+(n?' on':'')+'">'+
+          '<div class="fl-txt"><div class="fl-name">'+f+'</div>'+
+          '<div class="fl-sub">'+(n?boxLabel(qty)+' · '+qty+' × '+money(t.price)+' = <b>'+money(qty*t.price)+'</b>':'10 pièces par boîte')+'</div></div>'+
+          (n?'<div class="fl-ctl"><button type="button" class="sq" onclick="setFlavorBoxes(\''+esc(f)+'\',-1)">−</button><span class="fl-n">'+n+'</span><button type="button" class="sq on" onclick="setFlavorBoxes(\''+esc(f)+'\',1)">+</button></div>'
+             :'<div class="fl-ctl"><button type="button" class="sq add" onclick="setFlavorBoxes(\''+esc(f)+'\',1)">+</button></div>')+
+          '</div>';
+      }).join('')||'<div class="fl-none">Aucun parfum pour ce modèle</div>';
+
+      var specs='<div class="spec">'+specsOf(p).map(function(r){
+        return'<div class="spec-r"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')+'</div>';
+
+      return'<div class="pp-hero"><img src="'+p.image+'" alt="'+p.name+'" onerror="this.style.display=\'none\'"></div>'+
+        '<div class="pp-head2"><h2>'+p.name+'</h2><div class="pp-meta">'+(p.puffs||'')+
+          ((p.nicotineOptions&&p.nicotineOptions.length)?' · nicotine '+p.selectedNicotine:'')+'</div></div>'+
+        (cartPieces(p.id)?'<div class="pp-incart">✓ '+boxLabel(cartPieces(p.id))+' de ce produit déjà dans le panier</div>':'')+
+        '<div class="pp-sec"><div class="pp-lbl">Prix par pièce selon la quantité</div>'+tiers+
+          '<div class="tier-hint">'+hint+'</div></div>'+
+        '<div class="pp-sec">'+marginBlock(p)+'</div>'+
+        ((p.nicotineOptions&&p.nicotineOptions.length>1)?'<div class="pp-sec"><div class="pp-lbl">Nicotine</div><div class="nic-row">'+
+          p.nicotineOptions.map(function(n){return'<button type="button" class="chip'+(n===p.selectedNicotine?' on':'')+'" onclick="pickNic(\''+n+'\')">'+n+'</button>'}).join('')+'</div></div>':'')+
+        '<div class="pp-sec"><div class="pp-lbl pp-lbl-row"><span>Choisis tes parfums</span><span class="pp-note">1 boîte = 10 pièces</span></div>'+
+          (fl.length>3?'<div class="auto-row"><span>Assortiment automatique :</span>'+
+            [3,5,10].map(function(n){return'<button type="button" class="chip sm" onclick="autoAssort('+n+')">'+n+' boîtes</button>'}).join('')+'</div>':'')+
+          (fl.length>12?'<input class="fl-search" type="text" placeholder="Filtrer les parfums…" oninput="ppFilter(this.value)">':'')+
+          '<div class="fl-list">'+rows+'</div></div>'+
+        '<div class="pp-sec"><div class="pp-lbl">Fiche technique</div>'+specs+'</div>'+
+        '<div style="height:12px"></div>';
+    }
+
+    /* ---------- catalogue (v3 : plus de prix barré) ---------- */
+    function renderProductsFull(){
+      var c=document.getElementById('product-list');if(!c)return;
+      c.innerHTML='<div class="cat-grid">'+products.map(function(p){
+        var oos=p.inStock===false;
+        var inCart=cartPieces(p.id);
+        var img='<div class="pcard-img"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy" onerror="this.style.display=\'none\'">'+
+          (p.isNew?'<span class="pcard-tag">Nouveau</span>':'')+'</div>';
+        if(oos)return'<div class="pcard oos" id="card-'+p.id+'" data-brand="'+brandOf(p)+'">'+img+
+          '<div class="pcard-body"><div class="pcard-name">'+p.name+'</div><div class="pcard-sub">'+(p.puffs||'')+'</div>'+
+          '<button type="button" class="pcard-alert" onclick="stockAlert(\''+p.id+'\')">Me prévenir du retour</button></div></div>';
+        var low=p.tiers[p.tiers.length-1];
+        return'<button type="button" class="pcard" id="card-'+p.id+'" data-brand="'+brandOf(p)+'" onclick="openProduct(\''+p.id+'\')">'+img+
+          '<div class="pcard-body">'+
+          '<div class="pcard-name">'+p.name+'</div>'+
+          '<div class="pcard-sub">'+(p.puffs||'')+'</div>'+
+          '<div class="pcard-price"><b>'+money(p.tiers[0].price)+'</b><span>/ pièce</span></div>'+
+          '<div class="pcard-save">'+money(low.price)+' dès '+low.min+' pièces</div>'+
+          (inCart?'<div class="pcard-incart">✓ '+boxLabel(inCart)+' au panier</div>':'<div class="pcard-cta">Choisir mes parfums</div>')+
+          '</div></button>';
+      }).join('')+'</div>';
+      c.classList.remove('hidden');
+      renderBrandChips();renderPacks();filterProducts();
+    }
+    function stockAlert(pid){
+      var p=products.find(function(x){return x.id===pid});if(!p)return;
+      var t='Bonjour, je souhaite être prévenu du retour en stock de : '+p.name;
+      var url='https://t.me/yukocontact?text='+encodeURIComponent(t);
+      haptic();
+      try{tg&&tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}catch(e){window.open(url,'_blank')}
+    }
+
+    /* ---------- panier : économies et bénéfice ---------- */
+    function cartExtras(){
+      var m=cartMargin();
+      var h='';
+      if(m.saved>0)h+='<div class="ce-r"><span>Économie grâce aux prix dégressifs</span><b class="ok">−'+m.saved+' €</b></div>';
+      if(m.benefit>0)h+='<div class="ce-r"><span>Bénéfice estimé si tu revends '+RESALE_DEFAULT+' € la pièce</span><b class="ok">+'+m.benefit+' €</b></div>';
+      return h?'<div class="ce">'+h+'</div>':'';
+    }
+
+    /* ---------- 18 ans ---------- */
+    function ageGate(){
+      if(localStorage.getItem('yuko_age')==='1')return;
+      var el=document.getElementById('age-gate');if(!el)return;
+      el.style.display='flex';
+    }
+    function ageOk(){localStorage.setItem('yuko_age','1');var el=document.getElementById('age-gate');if(el)el.style.display='none';haptic()}
+    function ageNo(){
+      var el=document.getElementById('age-gate');if(!el)return;
+      el.innerHTML='<div class="ag-card"><h3>Désolé</h3><p>Nos produits contiennent de la nicotine et sont réservés aux personnes majeures. Nous ne pouvons pas te donner accès à la boutique.</p></div>';
+    }
+
+
+
+    /* ═══════════════ v4 — palier calculé par modèle ═══════════════ */
+
+    /* total de pièces d'un modèle dans le panier */
+    function modelPieces(pid){return cart.filter(function(c){return c.productId===pid}).reduce(function(s,c){return s+c.qty},0)}
+
+    /* recalcule tous les prix du panier : un seul palier par modèle */
+    function repriceCart(){
+      var tot={};
+      cart.forEach(function(c){tot[c.productId]=(tot[c.productId]||0)+c.qty});
+      cart.forEach(function(c){
+        var p=products.find(function(x){return x.id===c.productId});
+        if(!p||!p.tiers){c.lineTotal=+(c.qty*c.unitPrice).toFixed(2);return}
+        var t=tierFor(p,tot[c.productId]);
+        c.unitPrice=t.price;c.tierLabel=t.label;c.lineTotal=+(c.qty*t.price).toFixed(2);
+      });
+    }
+
+    function pushToCart(p,flavor,qty){
+      var nic=p.selectedNicotine||'';
+      var ex=cart.find(function(c){return c.productId===p.id&&c.flavor===flavor&&c.nicotine===nic});
+      if(ex)ex.qty+=qty;
+      else cart.push({cartId:++cartIdCounter,productId:p.id,name:p.name,flavor:flavor,nicotine:nic,qty:qty,tierLabel:'',unitPrice:0,lineTotal:0});
+      repriceCart();
+    }
+
+    function changeCartQty(cid,delta){
+      var item=cart.find(function(c){return c.cartId===cid});if(!item)return;
+      var nq=item.qty+delta;
+      if(nq<MIN_QTY){removeFromCart(cid);return}
+      item.qty=nq;repriceCart();
+      saveCart();haptic();renderPanierPage();updateCartBar();
+    }
+
+    function removeFromCart(cid){
+      var idx=cart.findIndex(function(c){return c.cartId===cid});if(idx===-1)return;
+      lastDeleted={item:cart[idx],index:idx};cart.splice(idx,1);repriceCart();saveCart();haptic();
+      renderPanierPage();updateCartBar();
+      if(cart.length===0){showToast('🗑️ Panier vidé');return}
+      showToastWithUndo('Article supprimé');
+    }
+    function undoDelete(){if(!lastDeleted)return;cart.splice(lastDeleted.index,0,lastDeleted.item);lastDeleted=null;repriceCart();saveCart();hideToast();renderPanierPage();updateCartBar();haptic()}
+    function undoClear(){if(!lastDeleted||lastDeleted.type!=='clear')return;cart=lastDeleted.items;lastDeleted=null;repriceCart();saveCart();hideToast();renderPanierPage();updateCartBar();haptic()}
+
+    /* ---------- fiche produit : prix du modèle ---------- */
+    function modelQty(p){return modelPieces(p.id)+selBoxes(p)*BOX}
+    function modelTier(p){var q=modelQty(p);return tierFor(p,q||MIN_QTY)}
+    function selTotal(p){return +(selBoxes(p)*BOX*modelTier(p).price).toFixed(2)}
+
+    function ppBody(p){
+      var inCart=modelPieces(p.id), selQ=selBoxes(p)*BOX, q=inCart+selQ;
+      var cur=tierFor(p,q||MIN_QTY);
+      var tiers='<div class="tier3">'+p.tiers.map(function(t){
+        var on=t.min===cur.min;
+        return'<button type="button" class="tier'+(on?' on':'')+'" onclick="jumpTier('+t.min+')">'+
+          '<span>'+t.min+' pièces et +</span><b>'+money(t.price)+'</b><i>'+boxLabel(t.min)+'</i></button>';
+      }).join('')+'</div>';
+      var hint,idx=p.tiers.indexOf(cur);
+      if(idx>=p.tiers.length-1)hint='<span class="ok">✓ Meilleur prix atteint sur ce modèle</span>';
+      else{var nx=p.tiers[idx+1];hint='Encore <b>'+(nx.min-(q||MIN_QTY))+' pièces</b> de ce modèle et <b>toutes tes boîtes</b> passent à <b>'+money(nx.price)+'</b>';}
+
+      var fl=p.flavors||[],s=selOf(p),up=cur.price;
+      var rows=fl.map(function(f){
+        var n=s[f]||0,qty=n*BOX;
+        return'<div class="fl-row'+(n?' on':'')+'">'+
+          '<div class="fl-txt"><div class="fl-name">'+f+'</div>'+
+          '<div class="fl-sub">'+(n?boxLabel(qty)+' · '+qty+' × '+money(up)+' = <b>'+money(qty*up)+'</b>':'10 pièces par boîte')+'</div></div>'+
+          (n?'<div class="fl-ctl"><button type="button" class="sq" onclick="setFlavorBoxes(\''+esc(f)+'\',-1)">−</button><span class="fl-n">'+n+'</span><button type="button" class="sq on" onclick="setFlavorBoxes(\''+esc(f)+'\',1)">+</button></div>'
+             :'<div class="fl-ctl"><button type="button" class="sq add" onclick="setFlavorBoxes(\''+esc(f)+'\',1)">+</button></div>')+
+          '</div>';
+      }).join('')||'<div class="fl-none">Aucun parfum pour ce modèle</div>';
+
+      var specs='<div class="spec">'+specsOf(p).map(function(r){
+        return'<div class="spec-r"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')+'</div>';
+
+      return'<div class="pp-hero"><img src="'+p.image+'" alt="'+p.name+'" onerror="this.style.display=\'none\'"></div>'+
+        '<div class="pp-head2"><h2>'+p.name+'</h2><div class="pp-meta">'+(p.puffs||'')+
+          ((p.nicotineOptions&&p.nicotineOptions.length)?' · nicotine '+p.selectedNicotine:'')+'</div></div>'+
+        (inCart?'<div class="pp-incart">✓ '+boxLabel(inCart)+' de ce modèle déjà dans le panier — elles comptent pour le palier</div>':'')+
+        '<div class="pp-sec"><div class="pp-lbl">Prix par pièce selon la quantité</div>'+tiers+
+          '<div class="tier-hint">'+hint+'</div>'+
+          '<div class="tier-note">Le palier se calcule sur le total du modèle, tous parfums confondus.</div></div>'+
+        '<div class="pp-sec">'+marginBlock(p)+'</div>'+
+        ((p.nicotineOptions&&p.nicotineOptions.length>1)?'<div class="pp-sec"><div class="pp-lbl">Nicotine</div><div class="nic-row">'+
+          p.nicotineOptions.map(function(n){return'<button type="button" class="chip'+(n===p.selectedNicotine?' on':'')+'" onclick="pickNic(\''+n+'\')">'+n+'</button>'}).join('')+'</div></div>':'')+
+        '<div class="pp-sec"><div class="pp-lbl pp-lbl-row"><span>Choisis tes parfums</span><span class="pp-note">1 boîte = 10 pièces</span></div>'+
+          (fl.length>3?'<div class="auto-row"><span>Assortiment automatique :</span>'+
+            [3,5,10].map(function(n){return'<button type="button" class="chip sm" onclick="autoAssort('+n+')">'+n+' boîtes</button>'}).join('')+'</div>':'')+
+          (fl.length>12?'<input class="fl-search" type="text" placeholder="Filtrer les parfums…" oninput="ppFilter(this.value)">':'')+
+          '<div class="fl-list">'+rows+'</div></div>'+
+        '<div class="pp-sec"><div class="pp-lbl">Fiche technique</div>'+specs+'</div>'+
+        '<div style="height:12px"></div>';
+    }
+
+    /* atteindre un palier : complète ce qu'il manque, en tenant compte du panier */
+    function jumpTier(min){
+      var p=products.find(function(x){return x.id===ppPid});if(!p)return;
+      var inCart=modelPieces(p.id);
+      var need=Math.max(0,min-inCart);
+      var boxesNeeded=Math.ceil(need/BOX);
+      if(boxesNeeded<=0){showToast('✓ Ce palier est déjà atteint avec ton panier');return}
+      var s=selOf(p),target=null,max=0;
+      for(var k in s){if(s[k]>max){max=s[k];target=k}}
+      if(!target)target=(p.flavors&&p.flavors[0])||null;
+      if(!target)return;
+      var others=0;for(var k2 in s){if(k2!==target)others+=s[k2]}
+      s[target]=Math.max(1,boxesNeeded-others);
+      haptic();renderProduct();
+    }
+
+    function renderPpCta(p){
+      var el=document.getElementById('pp-cta');if(!el)return;
+      var b=selBoxes(p),q=b*BOX,up=modelTier(p).price,tot=+(q*up).toFixed(2);
+      if(!b){el.innerHTML='<div class="pp-cta-in"><button type="button" class="pp-add off" disabled>Choisis au moins 1 boîte</button></div>';return}
+      el.innerHTML='<div class="pp-cta-in">'+
+        '<div class="pp-sum"><span>'+boxLabel(q)+' · '+q+' × '+money(up)+'</span><b>'+money(tot)+'</b></div>'+
+        '<button type="button" class="pp-add" id="pp-add-btn" onclick="addSelection()">Ajouter au panier</button></div>';
+    }
+
+    /* ---------- panier : regroupement par modèle ---------- */
+    function cartExtras(){
+      var m=cartMargin(),h='';
+      var tot={};cart.forEach(function(c){tot[c.productId]=(tot[c.productId]||0)+c.qty});
+      var next='';
+      Object.keys(tot).forEach(function(pid){
+        if(next)return;
+        var p=products.find(function(x){return x.id===pid});if(!p)return;
+        var cur=tierFor(p,tot[pid]),i=p.tiers.indexOf(cur);
+        if(i<p.tiers.length-1){
+          var nx=p.tiers[i+1],manque=nx.min-tot[pid];
+          var gain=Math.round(tot[pid]*(cur.price-nx.price));
+          if(gain>0)next='<div class="ce-n">Ajoute <b>'+manque+' pièces</b> de '+p.name+' : tout ce modèle passe à '+money(nx.price)+'<span class="ok"> (−'+gain+' € sur ta commande)</span></div>';
+        }
+      });
+      if(m.saved>0)h+='<div class="ce-r"><span>Économie grâce aux prix dégressifs</span><b class="ok">−'+m.saved+' €</b></div>';
+      if(m.benefit>0)h+='<div class="ce-r"><span>Bénéfice estimé si tu revends '+RESALE_DEFAULT+' € la pièce</span><b class="ok">+'+m.benefit+' €</b></div>';
+      return(h||next)?'<div class="ce">'+h+next+'</div>':'';
+    }
+
+    /* au chargement : remettre les prix à jour selon la nouvelle règle */
+    repriceCart();
+
+    function marginBlock(p){
+      var unit=modelTier(p).price, r=p.resalePrice||RESALE_DEFAULT;
+      var perBox=Math.round((r-unit)*BOX);
+      return'<div class="mg">'+
+        '<div class="mg-l">Si tu revends <b>'+r+' €</b> la pièce</div>'+
+        '<div class="mg-v">+'+perBox+' € <span>de bénéfice par boîte</span></div>'+
+        '<button type="button" class="mg-b" onclick="openMargin()">Changer le prix de revente</button></div>';
+    }
+    function addToCart(pid){
+      var p=products.find(function(x){return x.id===pid});if(!p||p.inStock===false)return;
+      pushToCart(p,p.selectedFlavor||(p.flavors&&p.flavors[0]),p.qty||MIN_QTY);
+      saveCart();updateCartBar();
+    }
+    saveCart();
 
   </script>
 </body>

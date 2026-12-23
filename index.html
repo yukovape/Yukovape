@@ -1002,7 +1002,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
     <!-- ====== PAGE: CATALOGUE ====== -->
     <div id="page-catalogue" class="page-container active">
 
-    <div class="infobar">Livraison 24-48&nbsp;h &middot; Minimum 30 pi&egrave;ces &middot; Crypto &minus;8&nbsp;%</div>
+    <div class="infobar">Livraison 24-48&nbsp;h &middot; Minimum 40 pi&egrave;ces &middot; Crypto &minus;8&nbsp;%</div>
     <section class="cat-head">
       <h1 id="welcome-text">Bienvenue chez Yuko Vape</h1>
       <p>Grossiste puffs &middot; vendu par bo&icirc;tes de 10 &middot; exp&eacute;dition 24-48&nbsp;h</p>
@@ -1511,7 +1511,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
     (()=>{const items=['✦ LIVRAISON EXPRESS','·','PRIX GROSSISTE','·','✦ PUFFS AUTHENTIQUES','·','STOCK PERMANENT','·'];const t=document.getElementById('marquee-track');const h=items.map(t=>`<span>${t}</span>`).join('');t.innerHTML=h+h})();
 
     // ============= PRODUCTS =============
-    const MIN_QTY=10;const MIN_ORDER=30;
+    const MIN_QTY=10;const MIN_ORDER=40;const GIFT_AT=70;
     // Vendu uniquement par boîtes de 10 : la quantité interne reste en pièces, l'affichage est en boîtes
     const BOX=10;const boxes=q=>Math.round(q/BOX);const boxLabel=q=>{const b=boxes(q);return b+(b>1?' boîtes':' boîte')};
     const pcsLabel=q=>q+' pièces ('+boxLabel(q)+')';
@@ -1614,7 +1614,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
         haptic();
         showCongrats(`🔥 Palier ${newT.label} débloqué ! Prix réduit à ${newT.price.toFixed(2)}€/pce`);
       }
-      if(oldTotal<70&&newTotal>=70){
+      if(oldTotal<GIFT_AT&&newTotal>=GIFT_AT){
         showCongrats('🎁 Bonus débloqué ! 1 boîte offerte (10 puffs) sur votre commande');
       }
     }
@@ -1721,13 +1721,13 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
 
     function renderBonusCounter(){
       const total=getCartUnits(); // quantité réellement dans le panier
-      const pct=Math.min((total/70)*100,100);
-      const reached=total>=70;
+      const pct=Math.min((total/GIFT_AT)*100,100);
+      const reached=total>=GIFT_AT;
       const clr=reached?'#1A6B87':'#B45309';
       return`<div style="padding:8px 0">
         <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[10px] font-bold" style="color:${reached?'#1A6B87':'#59646F'}">${reached?'🎁 Bonus débloqué ! 1 boîte offerte (10 puffs)':'🎁 1 boîte offerte dès 70 pièces (7 boîtes)'}</span>
-          <span class="text-[10px] font-bold" style="color:${clr}">${total}/70 pièces</span>
+          <span class="text-[10px] font-bold" style="color:${reached?'#1A6B87':'#59646F'}">${reached?'🎁 Bonus débloqué ! 1 boîte offerte (10 puffs)':'🎁 1 boîte offerte dès '+GIFT_AT+' pièces ('+(GIFT_AT/10)+' boîtes)'}</span>
+          <span class="text-[10px] font-bold" style="color:${clr}">${total}/${GIFT_AT} pièces</span>
         </div>
         <div class="bonus-bar"><div class="bonus-bar-fill" style="width:${pct}%;background:${reached?'linear-gradient(90deg,#1A6B87,#155A72)':'linear-gradient(90deg,#B45309,#D97706)'}"></div></div>
       </div>`;
@@ -2083,7 +2083,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
         lines.push('Mode de Paiement : Virement');
       }
       lines.push('','🔗 TOTAL NET À RÉGLER : '+formatPrice(finalTotal));
-      if(totalUnits>=70)lines.push('','🎁 PROMO : 1 boîte offerte (10 puffs) — modèle choisi : '+(typeof giftLabel==='function'?giftLabel():'à préciser'));
+      if(totalUnits>=GIFT_AT)lines.push('','🎁 PROMO : 1 boîte offerte (10 puffs) — modèle choisi : '+(typeof giftLabel==='function'?giftLabel():'à préciser'));
       if(notes)lines.push('','📝 Notes : '+notes);
       lines.push('','🚚 Logistique : Transit Sécurisé — Livraison estimée : '+getDeliveryEstimate());
       lines.push('⏱ Date : '+new Date().toLocaleString('fr-FR'));
@@ -2338,7 +2338,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
           <div class="glass-card rounded-xl p-4 text-left mb-4 space-y-2">
             <div class="text-[9px] font-bold tracking-widest uppercase text-smoke-500 mb-2">Récapitulatif</div>
             ${savedCart.map(c=>`<div class="flex justify-between items-center"><div><span class="text-[12px] font-semibold">${c.name}</span><span class="text-[10px] text-smoke-400 ml-2">${c.flavor}</span></div><div class="text-right"><span class="text-[10px] text-smoke-400">${pcsLabel(c.qty)}</span> <span class="text-[12px] font-bold text-cyan-brand">${formatPrice(c.lineTotal)}</span></div></div>`).join('')}
-            ${savedCart.reduce((s,c)=>s+c.qty,0)>=70?'<div class="flex items-center gap-2 pt-2 mt-1" style="border-top:1px solid #E2E6EB"><span class="text-sm">🎁</span><span class="text-[10px] text-green-400 font-semibold">1 boîte offerte (10 puffs) — '+(typeof giftLabel==="function"?giftLabel():'modèle à préciser')+'</span></div>':''}
+            ${savedCart.reduce((s,c)=>s+c.qty,0)>=GIFT_AT?'<div class="flex items-center gap-2 pt-2 mt-1" style="border-top:1px solid #E2E6EB"><span class="text-sm">🎁</span><span class="text-[10px] text-green-400 font-semibold">1 boîte offerte (10 puffs) — '+(typeof giftLabel==="function"?giftLabel():'modèle à préciser')+'</span></div>':''}
             ${isCrypto?`<div class="flex justify-between items-center pt-2 mt-1" style="border-top:1px solid #E2E6EB"><span class="text-[10px] text-smoke-400">Sous-total</span><span class="text-[10px] text-smoke-400 line-through">${formatPrice(rawTotal)}</span></div><div class="flex justify-between items-center"><span class="text-[10px] text-purple-400 font-semibold">Remise Paiement crypto -8%</span><span class="text-[10px] text-green-400 font-bold">-${formatPrice(+(rawTotal-savedTotal).toFixed(2))}</span></div>`:''}
             <div class="pt-2 mt-2 flex justify-between items-center" style="border-top:1px solid #E2E6EB">
               <span class="text-[11px] font-semibold text-smoke-400">Total à payer</span>
@@ -2493,7 +2493,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
       if(headerTotal)headerTotal.classList.remove('hidden');
       let totalUnits=cart.reduce((s,c)=>s+c.qty,0);
       if(subtitle)subtitle.textContent=cart.length+' article'+(cart.length>1?'s':'')+' · '+pcsLabel(totalUnits);
-      promoEl.classList.toggle('hidden',totalUnits<70);
+      promoEl.classList.toggle('hidden',totalUnits<GIFT_AT);
       const bc=document.getElementById('pbtn-confirm');
       const minWarn=document.getElementById('pmin-order-warn');
       if(totalUnits<MIN_ORDER){bc.disabled=true;bc.style.opacity='.4';bc.style.cursor='not-allowed';if(minWarn){minWarn.innerHTML=`⚠️ Minimum ${pcsLabel(MIN_ORDER)} pour commander — il vous manque <strong>${MIN_ORDER-totalUnits} pièces</strong>`;minWarn.classList.remove('hidden')}}
@@ -2782,7 +2782,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
       if(!cart.length||currentTab==='panier'||currentTab==='produit'){bar.classList.remove('visible');return}
       var msg,pct;
       if(units<MIN_ORDER){msg='Encore <b>'+(MIN_ORDER-units)+' pièces</b> pour commander';pct=units/MIN_ORDER*100}
-      else if(units<70){msg='Encore <b>'+(70-units)+' pièces</b> pour 1 boîte offerte';pct=units/70*100}
+      else if(units<GIFT_AT){msg='Encore <b>'+(GIFT_AT-units)+' pièces</b> pour 1 boîte offerte';pct=units/GIFT_AT*100}
       else{msg='<span class="ok">🎁 1 boîte offerte débloquée</span>';pct=100}
       bar.innerHTML='<div class="sticky-cmd-inner">'+
         '<div class="sc-top"><span class="sc-msg">'+msg+'</span><span class="sc-tot">'+money(total)+'</span></div>'+
@@ -2811,18 +2811,18 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
 
     /* ---------- PANIER ---------- */
     function cartMilestone(units){
-      var pct=Math.min(units/70*100,100);
-      var minPct=MIN_ORDER/70*100;
-      var l1=units>=MIN_ORDER?'ok':'',l2=units>=70?'ok':'';
+      var pct=Math.min(units/GIFT_AT*100,100);
+      var minPct=MIN_ORDER/GIFT_AT*100;
+      var l1=units>=MIN_ORDER?'ok':'',l2=units>=GIFT_AT?'ok':'';
       var msg=units<MIN_ORDER
         ?'<b>Encore '+(MIN_ORDER-units)+' pièces</b> pour pouvoir commander'
-        :(units<70?'<b>Encore '+(70-units)+' pièces</b> pour 1 boîte offerte':'<b>1 boîte offerte débloquée</b>');
+        :(units<GIFT_AT?'<b>Encore '+(GIFT_AT-units)+' pièces</b> pour 1 boîte offerte':'<b>1 boîte offerte débloquée</b>');
       return'<div class="ms">'+
         '<div class="ms-top">'+(units>=MIN_ORDER?'🎁 ':'⚠️ ')+msg+'</div>'+
         '<div class="ms-bar"><div class="ms-fill'+(units>=MIN_ORDER?' ok':'')+'" style="width:'+pct+'%"></div>'+
         '<span class="ms-dot'+(l1?' ok':'')+'" style="left:'+minPct+'%"></span>'+
         '<span class="ms-dot'+(l2?' ok':'')+'" style="left:100%"></span></div>'+
-        '<div class="ms-sc"><span>Minimum 30</span><span class="ms-now">'+units+' pièces</span><span>Offerte à 70</span></div></div>';
+        '<div class="ms-sc"><span>Minimum '+MIN_ORDER+'</span><span class="ms-now">'+units+' pièces</span><span>Offerte à '+GIFT_AT+'</span></div></div>';
     }
 
     function renderPanierPage(){
@@ -2934,7 +2934,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
     function packs(){
       var dispo=products.filter(function(p){return p.inStock!==false&&p.flavors&&p.flavors.length});
       return[
-        {id:'decouverte',nom:'Pack découverte',boites:3,txt:'3 boîtes · 30 pièces',sous:'Le minimum de commande, réparti sur 3 modèles',ids:dispo.slice(0,3).map(function(p){return p.id})},
+        {id:'decouverte',nom:'Pack découverte',boites:4,txt:'4 boîtes · 40 pièces',sous:'Le minimum de commande, réparti sur 3 modèles',ids:dispo.slice(0,3).map(function(p){return p.id})},
         {id:'boutique',nom:'Pack boutique',boites:7,txt:'7 boîtes · 70 pièces',sous:'Déclenche la boîte offerte',ids:dispo.slice(0,4).map(function(p){return p.id})},
         {id:'gros',nom:'Pack gros volume',boites:10,txt:'10 boîtes · 100 pièces',sous:'Pour descendre vers les meilleurs prix',ids:dispo.slice(0,5).map(function(p){return p.id})}
       ];
@@ -3425,7 +3425,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
               ['Suivi','Le numéro de suivi est envoyé sur Telegram dès la prise en charge.'],
               ['Garantie','Colis bloqué ou perdu : renvoyé ou remboursé après vérification.'],
               ['Paiement','Virement bancaire, ou crypto (USDT · ETH) avec 8 % de remise.'],
-              ['Conditionnement','Vendu uniquement par boîtes complètes de 10 pièces, minimum 30 pièces.']];
+              ['Conditionnement','Vendu uniquement par boîtes complètes de 10 pièces, minimum 40 pièces.']];
       return'<div class="spec">'+it.map(function(r){
         return'<div class="spec-c"><div class="spec-t">'+r[0]+'</div><div class="spec-d">'+r[1]+'</div></div>'}).join('')+'</div>';
     }
@@ -3608,7 +3608,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
     }
 
     function giftPicker(units){
-      if(units<70)return'';
+      if(units<GIFT_AT)return'';
       var opts=giftOptions();
       if(!giftModel||!opts.some(function(o){return o.id===giftModel})){
         var best=null,bq=0,tot={};
@@ -3686,7 +3686,7 @@ html.dark .crypto-welcome-card,html.dark .ag-card,html.dark .margin-sheet-panel{
       if(!cart.length||currentTab==='panier'||currentTab==='produit'||currentTab==='express'){bar.classList.remove('visible');return}
       var msg,pct;
       if(units<MIN_ORDER){msg='Encore <b>'+(MIN_ORDER-units)+' pièces</b> pour commander';pct=units/MIN_ORDER*100}
-      else if(units<70){msg='Encore <b>'+(70-units)+' pièces</b> pour 1 boîte offerte';pct=units/70*100}
+      else if(units<GIFT_AT){msg='Encore <b>'+(GIFT_AT-units)+' pièces</b> pour 1 boîte offerte';pct=units/GIFT_AT*100}
       else{msg='<span class="ok">1 boîte offerte débloquée</span>';pct=100}
       bar.innerHTML='<div class="sticky-cmd-inner">'+
         '<div class="sc-top"><span class="sc-msg">'+msg+'</span><span class="sc-tot">'+money(total)+'</span></div>'+
